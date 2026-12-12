@@ -26,6 +26,26 @@ cargo run --release -- samples/demo.md
 Sans argument, l'application démarre sur un écran d'accueil : bouton « Ouvrir »,
 `Ctrl+O` ou glisser-déposer d'un fichier.
 
+## Installer
+
+Il n'y a pas d'installeur : l'exécutable est autonome.
+
+Avec Rust, depuis le dépôt :
+
+```
+cargo install --path .
+```
+
+La commande `markdownreader` est alors disponible partout :
+`markdownreader mon-fichier.md`.
+
+Sans Rust, copier `markdownreader.exe` dans un dossier fixe (par exemple
+`%LOCALAPPDATA%\Programs\MarkdownReader\`) et créer un raccourci.
+
+Pour ouvrir les fichiers par double-clic : clic droit sur un fichier `.md`,
+« Ouvrir avec », « Choisir une autre application », sélectionner l'exécutable,
+puis « Toujours ». Répéter pour `.mmd` et `.d2`.
+
 ## Tests
 
 ```
