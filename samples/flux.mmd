@@ -1,0 +1,13 @@
+flowchart TD
+    A[Ouvrir un fichier] --> B{Extension ?}
+    B -->|.md| C[Convertir le Markdown en HTML]
+    B -->|.mmd| D[Rendu Mermaid]
+    B -->|.d2| E[Rendu D2]
+    C --> F{Blocs de diagramme ?}
+    F -->|mermaid| D
+    F -->|d2| E
+    F -->|aucun| G[Afficher]
+    D --> G
+    E --> G
+    G --> H[Surveiller le fichier]
+    H -->|modifié| A

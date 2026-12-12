@@ -1,0 +1,25 @@
+direction: right
+
+utilisateur: Utilisateur {shape: person}
+
+application: Markdown Reader {
+  fenetre: Fenêtre (tao)
+  vue: Vue web (wry) {
+    markdown: Markdown
+    mermaid: Mermaid
+    d2: D2
+  }
+  coeur: Cœur Rust {
+    rendu: Rendu Markdown
+    surveillance: Surveillance de fichier
+  }
+
+  fenetre -> vue
+  vue -> coeur: app://
+  coeur.surveillance -> vue: rechargement
+}
+
+disque: Fichiers {shape: cylinder}
+
+utilisateur -> application.fenetre: ouvre un fichier
+application.coeur -> disque: lecture seule
