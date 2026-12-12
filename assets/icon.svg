@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Application icon: an "M" for Markdown, drawn as a diagram of linked nodes. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3859"/>
+      <stop offset="1" stop-color="#121725"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="236" height="236" rx="54" fill="url(#tile)" stroke="#4a5b84" stroke-width="4"/>
+  <path d="M66 186V78l62 70 62-70v108" fill="none" stroke="#7fb0ff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#ffffff">
+    <circle cx="66" cy="186" r="19"/>
+    <circle cx="66" cy="78" r="19"/>
+    <circle cx="128" cy="148" r="19"/>
+    <circle cx="190" cy="78" r="19"/>
+    <circle cx="190" cy="186" r="19"/>
+  </g>
+</svg>

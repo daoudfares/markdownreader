@@ -29,6 +29,10 @@ use render::Kind;
 
 const APP_NAME: &str = "Markdown Reader";
 
+/// Resource id given to the application icon in `build.rs`.
+#[cfg(target_os = "windows")]
+const ICON_RESOURCE_ID: u16 = 1;
+
 /// Dark background painted before the page loads, to avoid a white flash.
 const DARK_BACKGROUND: (u8, u8, u8, u8) = (15, 17, 21, 255);
 
@@ -90,11 +94,29 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let event_loop = EventLoopBuilder::<UserEvent>::with_user_event().build();
     let proxy = event_loop.create_proxy();
 
-    let window = WindowBuilder::new()
+    let window_builder = WindowBuilder::new()
         .with_title(APP_NAME)
         .with_inner_size(LogicalSize::new(1100.0, 800.0))
-        .with_theme(Some(Theme::Dark))
-        .build(&event_loop)?;
+        .with_theme(Some(Theme::Dark));
+
+    // The icon is embedded in the executable by `build.rs`. Windows wants one
+    // size for the title bar and a larger one for the taskbar, both scaled
+    // to the display.
+    #[cfg(target_os = "windows")]
+    let window_builder = {
+        use tao::dpi::PhysicalSize;
+        use tao::platform::windows::{IconExtWindows, WindowBuilderExtWindows};
+        use tao::window::Icon;
+
+        let scale = event_loop.primary_monitor().map_or(1.0, |monitor| monitor.scale_factor());
+        let icon = |points: f64| {
+            let pixels = (points * scale).round() as u32;
+            Icon::from_resource(ICON_RESOURCE_ID, Some(PhysicalSize::new(pixels, pixels))).ok()
+        };
+        window_builder.with_window_icon(icon(16.0)).with_taskbar_icon(icon(32.0))
+    };
+
+    let window = window_builder.build(&event_loop)?;
 
     let state = Arc::new(AppState {
         current: Mutex::new(initial),
